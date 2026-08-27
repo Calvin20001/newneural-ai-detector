@@ -1,4 +1,7 @@
-# newneural-detector
+# newneural-ai-detector
+
+[![CI](https://github.com/Calvin20001/newneural-ai-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/Calvin20001/newneural-ai-detector/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A conservative, CPU-viable **AI-vs-human writing detector**.
 
@@ -116,7 +119,9 @@ how — you train your own artifact from there.
 
 ## Contributing
 
-Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and check
+open issues labeled [`good first issue`](https://github.com/Calvin20001/newneural-ai-detector/labels/good%20first%20issue).
+Please also read the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
