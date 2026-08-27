@@ -1,0 +1,20 @@
+scikit-learn>=1.4.0
+scipy>=1.12.0
+joblib>=1.3.0
+numpy>=1.26.0
+pandas>=2.2.0
+tqdm>=4.66.0
+transformers>=4.48.0
+torch>=2.2.0
+sentencepiece>=0.2.0
+einops>=0.7.0
+protobuf>=4.25.0
+huggingface_hub>=0.24.0
+datasets>=2.20.0
+fastapi>=0.110.0
+uvicorn>=0.30.0
+
+# Optional, only needed for src/vendor_detect/generate_essays.py (generating
+# synthetic vendor essays via paid LLM APIs) -- not required to train or run
+# the detector itself.
+# kagglehub>=1.0.0
