@@ -31,6 +31,13 @@ def test_clean_and_truncate_leaves_short_text_untouched() -> None:
     assert clean_and_truncate(text, max_words=450) == text
 
 
+def test_clean_and_truncate_preserves_unicode_across_whitespace() -> None:
+    text = "  café\u00a0東京\u3000مرحبا\n🌱  "
+    result = clean_and_truncate(text, max_words=3)
+    assert result == "café 東京 مرحبا"
+    assert word_count(result) == 3
+
+
 def test_vendor_from_model_name_matches_known_vendors() -> None:
     assert vendor_from_model_name("gpt-4-turbo") == "gpt"
     assert vendor_from_model_name("claude-3-opus") == "claude"
@@ -51,6 +58,22 @@ def test_vendor_from_model_name_returns_none_for_unknown() -> None:
 
 def _doc(i: int, label: str = "human") -> LabeledDoc:
     return LabeledDoc(text=f"doc {i}", label=label, source="test")
+
+
+def test_split_train_test_empty_input() -> None:
+    assert split_train_test([]) == ([], [])
+
+
+def test_split_train_test_preserves_distinct_records_with_identical_text() -> None:
+    # The split is by row, not by text. Do not lose either source or label.
+    docs = [
+        LabeledDoc(text="同じ文", label="human", source="first"),
+        LabeledDoc(text="同じ文", label="gpt", source="second"),
+    ]
+    train, test = split_train_test(docs, seed=1337, test_fraction=0.5)
+    assert len(train) == len(test) == 1
+    assert train[0].text == test[0].text == "同じ文"
+    assert {(d.source, d.label) for d in train + test} == {("first", "human"), ("second", "gpt")}
 
 
 def test_split_train_test_respects_fraction() -> None:
@@ -110,6 +133,13 @@ def test_parse_lmarena_response_strips_json_artifacts() -> None:
 def test_parse_lmarena_response_joins_multi_turn() -> None:
     raw = json.dumps(["First turn.", "Second turn."])
     assert _parse_lmarena_response(raw) == "First turn.\n\nSecond turn."
+
+
+def test_parse_lmarena_response_preserves_escaped_and_literal_unicode() -> None:
+    turns = ["Привет!", "Olá 🌍"]
+    for escaped in (True, False):
+        raw = json.dumps(turns, ensure_ascii=escaped)
+        assert _parse_lmarena_response(raw) == "Привет!\n\nOlá 🌍"
 
 
 def test_parse_lmarena_response_returns_none_for_invalid_json() -> None:
